@@ -126,7 +126,11 @@ address {
   padding-top: 188px;
   background: var(--NAVY-BLUE, #2e2f42);
   padding-bottom: 188px;
-  background-image: linear-gradient(rgba(46, 47, 66, 0.70), rgba(46, 47, 66, 0.70)), url('../photos/people-office\ 1.png');
+  background-image: linear-gradient(
+      rgba(46, 47, 66, 0.7),
+      rgba(46, 47, 66, 0.7)
+    ),
+    url("../photos/people-office\ 1.png");
   background-size: cover;
 }
 .hero-title {
@@ -324,16 +328,14 @@ address {
   width: 360px;
   position: relative;
   overflow: hidden;
-  
 }
-.portfolio-item:hover .overlay{
-transform: translateY(0%);
+.portfolio-item:hover .overlay {
+  transform: translateY(0%);
 }
 .card-content {
   border-right: 1px solid var(--CORNFLOWER, #e7e9fc);
   border-bottom: 1px solid var(--CORNFLOWER, #e7e9fc);
   border-left: 1px solid var(--CORNFLOWER, #e7e9fc);
-  
 }
 
 .portfolio-item img {
@@ -368,27 +370,27 @@ transform: translateY(0%);
   line-height: 24px; /* 150% */
   letter-spacing: 0.32px;
 }
-.overlay{
+.overlay {
   position: absolute;
   top: 0;
   left: 0;
-  background-color: #4D5AE5;
+  background-color: #4d5ae5;
   width: 360px;
-height: 300px;
-overflow: auto;
-transform: translateY(200%);
-transition: transform 250ms linear;
+  height: 300px;
+  overflow: auto;
+  transform: translateY(200%);
+  transition: transform 250ms linear;
 }
-.overlay-text{
-  color: var(--CLOUD, #F4F4FD);
-/* Body */
-font-family: Roboto;
-font-size: 16px;
-font-style: normal;
-font-weight: 400;
-line-height: 24px; /* 150% */
-letter-spacing: 0.32px;
-margin: 32px 40px 162px 40px;
+.overlay-text {
+  color: var(--CLOUD, #f4f4fd);
+  /* Body */
+  font-family: Roboto;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px; /* 150% */
+  letter-spacing: 0.32px;
+  margin: 32px 40px 162px 40px;
 }
 /* ===== /Portfolio styles ===== */
 
@@ -459,3 +461,238 @@ margin: 32px 40px 162px 40px;
   padding: 8px;
 }
 /* ===== Footer styles/ ===== */
+/* ===== Backdrop styles ===== */
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(46, 47, 66, 0.4);
+  z-index: 99999999;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 250ms linear, visibility 250ms linear;
+}
+.backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.modal {
+  width: 408px;
+  height: 584px;
+  background-color: #fff;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 72px 24px 24px 24px;
+  border-radius: 4px;
+}
+.modal-close-btn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background-color: #e7e9fc;
+  border: 1px solid #e0e0e0;
+  border-radius: 50%;
+  padding: 8px;
+  line-height: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close-btn:hover,
+.modal-close-btn:focus {
+  fill: #404bbf;
+  border-color: #404bbf;
+}
+.modal-close-btn:hover .modal-close-btn-icon,
+.modal-close-btn:focus .modal-close-btn-icon {
+  fill: #404bbf;
+}
+.modal-close-btn-icon {
+  fill: #111111;
+}
+.modal-text {
+  color: var(--NAVY-BLUE, #2e2f42);
+  text-align: center;
+  /* Body Medium */
+  font-family: Roboto;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 24px; /* 150% */
+  letter-spacing: 0.32px;
+  margin-bottom: 16px;
+}
+.form-field {
+  margin-bottom: 8px;
+}
+.form-field-label {
+  display: block;
+  color: var(--LIGHT-SLATE, #8e8f99);
+
+  /* Small Text */
+  font-family: Roboto;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 14px; /* 116.667% */
+  letter-spacing: 0.48px;
+  margin-bottom: 4px;
+}
+.form-field-wrapper {
+  position: relative;
+}
+.form-field-input {
+  height: 40px;
+  width: 100%;
+  border-radius: 4px;
+  border: 1px solid var(--NAVY-BLUE-modal, rgba(46, 47, 66, 0.4));
+  padding-left: 38px;
+  outline-color: transparent; /* в браузера по замовчуванню є аутлайн, йошо треба прибрати щоб бачити наш бордер.
+  але напряму видаляти не можна, потрібно офсет додати і цим відсунути*/
+  outline-offset: 4px;
+  color: var(--NAVY-BLUE-modal, rgba(46, 47, 66, 0.4));
+
+  /* Small Text */
+  font-family: Roboto;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 14px; /* 116.667% */
+  letter-spacing: 0.48px;
+}
+.form-field-input:focus {
+  border-radius: 4px;
+  border-color: #4d5ae5;
+}
+.form-field-icon {
+  fill: #2e2f42;
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+}
+.form-field-input:focus + .form-field-icon {
+  /* + це селектор сусіда, тут тільки так можна*/
+  fill: var(--IRIS, #4d5ae5);
+}
+.form-message {
+  width: 100%;
+  height: 120px;
+  resize: none;
+  border-radius: 4px;
+  border: 1px solid var(--NAVY-BLUE-modal, rgba(46, 47, 66, 0.4));
+  padding-top: 8px;
+  padding-left: 16px;
+  outline-color: transparent;
+  outline-offset: 4px;
+  color: var(--NAVY-BLUE-modal, rgba(46, 47, 66, 0.4));
+
+  /* Small Text */
+  font-family: Roboto;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 14px; /* 116.667% */
+  letter-spacing: 0.48px;
+}
+.form-message:focus {
+  border-radius: 4px;
+  border: 1px solid var(--IRIS, #4d5ae5);
+}
+.form-checkbox {
+  margin-bottom: 24px;
+}
+.checkbox-label {
+  color: var(--LIGHT-SLATE, #8e8f99);
+
+  /* Small Text */
+  font-family: Roboto;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 14px; /* 116.667% */
+  letter-spacing: 0.48px;
+}
+
+.checkbox-label-custom {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #404bbf;
+  border-radius: 4px;
+  justify-content: center;
+  align-items: center;
+  margin-right: 8px;
+}
+.checkbox-custom {
+  fill: none;
+}
+.form-field-checkbox:checked + .checkbox-label .checkbox-label-custom {
+  background-color: #4d5ae5;
+  fill: #fff;
+}
+/* Коли чекбокс вибраний, показуємо галочку */
+.form-field-checkbox:checked + .checkbox-label .checkbox-custom {
+  fill: #fff;
+}
+.form-field-checkbox:focus + .checkbox-label .checkbox-label-custom {
+  outline: 2px solid rgba(0, 0, 255, 0.5);
+}
+/* Клас для приховування елементів (accessibility-friendly) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  border: 0;
+  padding: 0;
+  white-space: nowrap;
+  clip-path: inset(100%);
+  clip: rect(0 0 0 0);
+  overflow: hidden;
+}
+.privacy-policy-link {
+  color: var(--IRIS, #4d5ae5);
+  font-family: Roboto;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.48px;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: auto;
+  text-underline-offset: auto;
+  text-underline-position: from-font;
+  display: inline;
+}
+.form-btn {
+  display: block;
+  width: 169px;
+  padding: 16px 32px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 4px;
+  background: var(--IRIS, #4d5ae5);
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.15);
+  color: var(--WHITE, #fff);
+  text-align: center;
+
+  /* Button Text */
+  font-family: Roboto;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 24px; /* 150% */
+  letter-spacing: 0.64px;
+}
+
+/* ===== Backdrop styles/ ===== */
